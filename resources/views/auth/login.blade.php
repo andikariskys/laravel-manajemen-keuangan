@@ -10,7 +10,7 @@
                 <div class="card-body">
                     <!-- Logo -->
                     <div class="app-brand justify-content-center">
-                        <a href="index.html" class="app-brand-link gap-2">
+                        <a href="{{ url('/') }}" class="app-brand-link gap-2">
                             <span class="app-brand-logo demo">
                                 <img src="{{ asset('assets/img/favicon/favicon.ico') }}" alt="" style="height: 25px;">
                             </span>
@@ -21,23 +21,32 @@
                     <h4 class="mb-2">Selamat datang,</h4>
                     <p class="mb-4">Silakan masuk untuk melanjutkan ke CatatanKeuangan</p>
 
-                    <form class="mb-3" action="{{ route('login') }}" method="POST">
+                    @if(session('success'))
+                        <div class="alert alert-primary">
+                            {{ session('success') }}
+                        </div>
+                    @endif
+                    @if(session('error'))
+                        <div class="alert alert-danger">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+
+                    <form class="mb-3" action="{{ route('login.post') }}" method="POST">
                         @csrf
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
-                            <input type="text" class="form-control" id="email" name="email" placeholder="Masukkan email Anda" autofocus />
+                            <label for="email" class="form-label text-capitalize">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Masukkan email Anda"  autofocus value="{{ old('email') }}" required />
                         </div>
                         <div class="mb-3 form-password-toggle">
                             <div class="d-flex justify-content-between">
-                                <label class="form-label" for="password">Kata Sandi</label>
+                                <label class="form-label text-capitalize" for="password">Kata Sandi</label>
                                 {{-- <a href="#">
                                     <small>Lupa Kata Sandi?</small>
                                 </a> --}}
                             </div>
                             <div class="input-group input-group-merge">
-                                <input type="password" id="password" class="form-control" name="password"
-                                    placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
-                                    aria-describedby="password" />
+                                <input type="password" id="password" class="form-control" name="password" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" aria-describedby="password" required />
                                 <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
                             </div>
                         </div>
@@ -54,7 +63,7 @@
 
                     <p class="text-center">
                         <span>Belum memiliki akun?</span>
-                        <a href="#">
+                        <a href="{{ route('register') }}">
                             <span>Buat akun</span>
                         </a>
                     </p>
