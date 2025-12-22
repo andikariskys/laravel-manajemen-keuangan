@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
 
 class CategoryController extends Controller
 {
@@ -11,7 +13,13 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        return view('categories.index');
+        $userId = Auth::id();
+
+        $categories = Category::where('user_id', $userId)
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('categories.index', compact('categories'));
     }
 
     /**
@@ -27,7 +35,22 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $userId = Auth::id();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'type' => ['required', 'in:income,expense'],
+        ]);
+
+        Category::create([
+            'user_id' => $userId,
+            'name'    => $validated['name'],
+            'type'    => $validated['type'],
+        ]);
+
+        return redirect()
+            ->route('categories.index')
+            ->with('success', 'Kategori berhasil ditambahkan.');
     }
 
     /**
@@ -43,7 +66,13 @@ class CategoryController extends Controller
      */
     public function edit(string $id)
     {
-        return view('categories.edit');
+        $userId = Auth::id();
+
+        $category = Category::where('id', $id)
+            ->where('user_id', $userId)
+            ->firstOrFail();
+
+        return view('categories.edit', compact('category'));
     }
 
     /**
@@ -51,7 +80,25 @@ class CategoryController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $userId = Auth::id();
+
+        $category = Category::where('id', $id)
+            ->where('user_id', $userId)
+            ->firstOrFail();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'type' => ['required', 'in:income,expense'],
+        ]);
+
+        $category->update([
+            'name' => $validated['name'],
+            'type' => $validated['type'],
+        ]);
+
+        return redirect()
+            ->route('categories.index')
+            ->with('success', 'Kategori berhasil diperbarui.');
     }
 
     /**
@@ -59,6 +106,16 @@ class CategoryController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $userId = Auth::id();
+
+        $category = Category::where('id', $id)
+            ->where('user_id', $userId)
+            ->firstOrFail();
+
+        $category->delete();
+
+        return redirect()
+            ->route('categories.index')
+            ->with('success', 'Kategori berhasil dihapus.');
     }
 }

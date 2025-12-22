@@ -29,7 +29,7 @@ class TransactionSeeder extends Seeder
                 'user_id' => $user->id,
                 'account_id' => $accounts->random()->id,
                 'category_id' => $categoriesOfType->random()->id,
-                'amount' => rand(10, 1000),
+                'amount' => rand(10, 100) * 1000,
                 'type' => $type,
                 'transaction_date' => Carbon::now()->subDays(rand(0, 365)),
                 'description' => 'Sample transaction ' . $categoriesOfType->random()->name,

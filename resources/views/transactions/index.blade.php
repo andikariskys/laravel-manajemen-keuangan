@@ -8,6 +8,13 @@
 
     <a href="{{ route('transactions.create') }}" class="btn btn-primary my-3">Tambah Transaksi</a>
 
+    @if (session('success'))
+        <div class="alert alert-success alert-dismissible" role="alert">
+            {{ session('success') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    @endif
+
     <div class="card">
         <h5 class="card-header">Riwayat Transaksi</h5>
 
@@ -26,122 +33,43 @@
                 </thead>
 
                 <tbody class="table-border-bottom-0">
-                    <!-- Transaksi 1 -->
-                    <tr>
-                        <td>02 Jul 2025</td>
-                        <td>
-                            <span class="badge bg-label-success">Pemasukan</span>
-                        </td>
-                        <td>Gaji</td>
-                        <td>Rekening Bank</td>
-                        <td>Gaji bulanan</td>
-                        <td class="text-end fw-semibold text-success">
-                            + Rp 5.000.000
-                        </td>
-                        <td>
-                            <div class="dropdown">
-                                <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
-                                    <i class="bx bx-dots-vertical-rounded"></i>
-                                </button>
-                                <div class="dropdown-menu">
-                                    <a class="dropdown-item" href="#">
-                                        <i class="bx bx-edit-alt me-1"></i> Edit
-                                    </a>
-                                    <a class="dropdown-item text-danger" href="#">
-                                        <i class="bx bx-trash me-1"></i> Hapus
-                                    </a>
+                    @foreach ($transactions as $transaction)
+                        <tr>
+                            <td>{{ \Carbon\Carbon::parse($transaction->transaction_date)->format('d M Y') }}</td>
+                            <td>
+                                @if ($transaction->type === 'income')
+                                    <span class="badge bg-label-success">Pemasukan</span>
+                                @else
+                                    <span class="badge bg-label-danger">Pengeluaran</span>
+                                @endif
+                            </td>
+                            <td>{{ $transaction->category->name }}</td>
+                            <td>{{ $transaction->account->name }}</td>
+                            <td>{{ $transaction->description }}</td>
+                            <td class="text-end fw-semibold {{ $transaction->type === 'income' ? 'text-success' : 'text-danger' }}">
+                                {{ $transaction->type === 'income' ? '+' : '-' }} Rp {{ number_format($transaction->amount, 0, ',', '.') }}
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
+                                        <i class="bx bx-dots-vertical-rounded"></i>
+                                    </button>
+                                    <div class="dropdown-menu">
+                                        <a class="dropdown-item" href="{{ route('transactions.edit', $transaction->id) }}">
+                                            <i class="bx bx-edit-alt me-1"></i> Edit
+                                        </a>
+                                        <form action="{{ route('transactions.destroy', $transaction->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus transaksi ini?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="dropdown-item text-danger">
+                                                <i class="bx bx-trash me-1"></i> Hapus
+                                            </button>
+                                        </form>
+                                    </div>
                                 </div>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- Transaksi 2 -->
-                    <tr>
-                        <td>03 Jul 2025</td>
-                        <td>
-                            <span class="badge bg-label-danger">Pengeluaran</span>
-                        </td>
-                        <td>Makan</td>
-                        <td>Dompet Tunai</td>
-                        <td>Makan siang</td>
-                        <td class="text-end fw-semibold text-danger">
-                            - Rp 50.000
-                        </td>
-                        <td>
-                            <div class="dropdown">
-                                <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
-                                    <i class="bx bx-dots-vertical-rounded"></i>
-                                </button>
-                                <div class="dropdown-menu">
-                                    <a class="dropdown-item" href="#">
-                                        <i class="bx bx-edit-alt me-1"></i> Edit
-                                    </a>
-                                    <a class="dropdown-item text-danger" href="#">
-                                        <i class="bx bx-trash me-1"></i> Hapus
-                                    </a>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- Transaksi 3 -->
-                    <tr>
-                        <td>05 Jul 2025</td>
-                        <td>
-                            <span class="badge bg-label-danger">Pengeluaran</span>
-                        </td>
-                        <td>Transportasi</td>
-                        <td>Dompet Tunai</td>
-                        <td>Bensin</td>
-                        <td class="text-end fw-semibold text-danger">
-                            - Rp 120.000
-                        </td>
-                        <td>
-                            <div class="dropdown">
-                                <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
-                                    <i class="bx bx-dots-vertical-rounded"></i>
-                                </button>
-                                <div class="dropdown-menu">
-                                    <a class="dropdown-item" href="#">
-                                        <i class="bx bx-edit-alt me-1"></i> Edit
-                                    </a>
-                                    <a class="dropdown-item text-danger" href="#">
-                                        <i class="bx bx-trash me-1"></i> Hapus
-                                    </a>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-
-                    <!-- Transaksi 4 -->
-                    <tr>
-                        <td>08 Jul 2025</td>
-                        <td>
-                            <span class="badge bg-label-danger">Pengeluaran</span>
-                        </td>
-                        <td>Hiburan</td>
-                        <td>Rekening Bank</td>
-                        <td>Nonton bioskop</td>
-                        <td class="text-end fw-semibold text-danger">
-                            - Rp 200.000
-                        </td>
-                        <td>
-                            <div class="dropdown">
-                                <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
-                                    <i class="bx bx-dots-vertical-rounded"></i>
-                                </button>
-                                <div class="dropdown-menu">
-                                    <a class="dropdown-item" href="#">
-                                        <i class="bx bx-edit-alt me-1"></i> Edit
-                                    </a>
-                                    <a class="dropdown-item text-danger" href="#">
-                                        <i class="bx bx-trash me-1"></i> Hapus
-                                    </a>
-                                </div>
-                            </div>
-                        </td>
-                    </tr>
-
+                            </td>
+                        </tr>
+                    @endforeach
                 </tbody>
             </table>
         </div>

@@ -2,6 +2,8 @@
 @section('title', 'Kategori Baru')
 
 @section('content')
+    <a href="{{ route('categories.index') }}" class="btn btn-secondary mb-3">Kembali</a>
+    
     <div class="card mb-4">
         <div class="card-header d-flex align-items-center justify-content-between">
             <h5 class="mb-0">Tambah Kategori</h5>
@@ -9,7 +11,8 @@
         </div>
 
         <div class="card-body">
-            <form>
+            <form action="{{ route('categories.store') }}" method="POST">
+                @csrf
                 <!-- Nama Kategori -->
                 <div class="row mb-3">
                     <label class="col-sm-2 col-form-label">Nama</label>
@@ -18,7 +21,7 @@
                             <span class="input-group-text">
                                 <i class="bx bx-category"></i>
                             </span>
-                            <input type="text" class="form-control" placeholder="Contoh: Makan, Gaji, Transportasi">
+                            <input type="text" name="name" class="form-control" placeholder="Contoh: Makan, Gaji, Transportasi">
                         </div>
                     </div>
                 </div>
@@ -31,8 +34,8 @@
                             <span class="input-group-text">
                                 <i class="bx bx-transfer-alt"></i>
                             </span>
-                            <select class="form-select">
-                                <option selected disabled>Pilih jenis kategori</option>
+                            <select class="form-select" name="type" required>
+                                <option selected disabled value="">Pilih jenis kategori</option>
                                 <option value="income">Pemasukan</option>
                                 <option value="expense">Pengeluaran</option>
                             </select>

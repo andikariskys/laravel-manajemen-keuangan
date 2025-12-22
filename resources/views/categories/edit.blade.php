@@ -9,7 +9,9 @@
         </div>
 
         <div class="card-body">
-            <form>
+            <form action="{{ route('categories.update', $category->id) }}" method="POST">
+                @csrf
+                @method('PUT')
                 <!-- Nama Kategori -->
                 <div class="row mb-3">
                     <label class="col-sm-2 col-form-label">Nama</label>
@@ -18,7 +20,7 @@
                             <span class="input-group-text">
                                 <i class="bx bx-category"></i>
                             </span>
-                            <input type="text" class="form-control" placeholder="Contoh: Makan, Gaji, Transportasi">
+                            <input type="text" name="name" class="form-control" placeholder="Contoh: Makan, Gaji, Transportasi" value="{{ old('name', $category->name) }}">
                         </div>
                     </div>
                 </div>
@@ -31,10 +33,10 @@
                             <span class="input-group-text">
                                 <i class="bx bx-transfer-alt"></i>
                             </span>
-                            <select class="form-select">
-                                <option selected disabled>Pilih jenis kategori</option>
-                                <option value="income">Pemasukan</option>
-                                <option value="expense">Pengeluaran</option>
+                            <select class="form-select" name="type" required>
+                                <option disabled value="">Pilih jenis kategori</option>
+                                <option value="income" {{ old('type', $category->type) === 'income' ? 'selected' : '' }}>Pemasukan</option>
+                                <option value="expense" {{ old('type', $category->type) === 'expense' ? 'selected' : '' }}>Pengeluaran</option>
                             </select>
                         </div>
                     </div>

@@ -1,15 +1,18 @@
 @extends('templates.main')
-@section('title', 'Ubah Sumber Keuangan')
+@section('title', 'Tambah Sumber Keuangan')
 
 @section('content')
+    <a href="{{ route('accounts.index') }}" class="btn btn-secondary mb-3">Kembali</a>
+
     <div class="card mb-4">
         <div class="card-header d-flex align-items-center justify-content-between">
-            <h5 class="mb-0">Ubah Sumber Keuangan</h5>
+            <h5 class="mb-0">Tambah Sumber Keuangan</h5>
             <small class="text-muted">Akun / Dompet</small>
         </div>
 
         <div class="card-body">
-            <form>
+            <form action="{{ route('accounts.store') }}" method="POST">
+                @csrf
                 <!-- Nama Sumber Keuangan -->
                 <div class="row mb-3">
                     <label class="col-sm-2 col-form-label">Nama</label>
@@ -18,7 +21,7 @@
                             <span class="input-group-text">
                                 <i class="bx bx-wallet"></i>
                             </span>
-                            <input type="text" class="form-control" placeholder="Contoh: Rekening BCA, Dompet Tunai">
+                            <input type="text" name="name" class="form-control" placeholder="Contoh: Rekening BCA, Dompet Tunai" required>
                         </div>
                     </div>
                 </div>
@@ -31,8 +34,8 @@
                             <span class="input-group-text">
                                 <i class="bx bx-credit-card"></i>
                             </span>
-                            <select class="form-select">
-                                <option selected disabled>Pilih tipe sumber</option>
+                            <select name="type" class="form-select" required>
+                                <option selected disabled value="">Pilih tipe sumber</option>
                                 <option value="bank">Bank</option>
                                 <option value="cash">Tunai</option>
                                 <option value="ewallet">E-Wallet</option>
@@ -48,7 +51,7 @@
                     <div class="col-sm-10">
                         <div class="input-group input-group-merge">
                             <span class="input-group-text">Rp</span>
-                            <input type="number" class="form-control text-end" placeholder="0">
+                            <input type="number" class="form-control text-end" placeholder="0" name="balance" min="0" step="1000">
                         </div>
                         <small class="text-muted">
                             Opsional. Gunakan 0 jika tidak ada saldo awal.
